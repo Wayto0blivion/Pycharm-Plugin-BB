@@ -1,0 +1,31 @@
+<idea-plugin>
+    <id>com.qrow.pomodorobreaker</id>
+    <name>Pomo-BREAK</name>
+    <vendor email="qrowsolutions@gmail.com" url="https://github.com/qrowsolutions">Qrow Solutions</vendor>
+
+    <description><![CDATA[
+        A focus timer with a built-in brick-breaker game to enjoy during your breaks.
+        <ul>
+            <li>Classic Pomodoro flow: configurable Focus / Short break / Long break.</li>
+            <li>Long break automatically after every 4 focus sessions.</li>
+            <li>When a focus session ends, a Breakout-style game appears for your break.</li>
+            <li>Move the paddle with the mouse or the ◀ ▶ arrow keys; Space launches the ball.</li>
+        </ul>
+        Open it from <b>View | Tool Windows | Pomo-BREAK!</b> (right side bar).
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <b>1.0.0</b> — Initial release: Pomodoro timer + brick-breaker break game.
+    ]]></change-notes>
+
+    <!-- Pure platform/Swing plugin, so it works in any JetBrains IDE, including PyCharm. -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+                id="Pomo-BREAK!"
+                anchor="right"
+                factoryClass="com.qrow.pomodorobreaker.PomodoroToolWindowFactory"
+                icon="/icons/pomodoro.svg"/>
+    </extensions>
+</idea-plugin>

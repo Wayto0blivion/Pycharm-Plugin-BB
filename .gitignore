@@ -1,0 +1,18 @@
+# Build output & caches
+.gradle/
+build/
+.tools/
+.intellijPlatform/
+.kotlin/
+out/
+
+# Signing keys & secrets — NEVER commit
+certs/
+*.pem
+*.crt
+*.p12
+*.key
+
+# IDE
+*.iml
+.idea/
