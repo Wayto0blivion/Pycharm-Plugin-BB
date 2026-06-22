@@ -91,10 +91,15 @@ class BrickBreakerPanel : JPanel() {
         Color(0xB0, 0x7D, 0xE8),
     )
 
+    // Text colors — light glyphs over a translucent dark shadow stay legible on any background.
+    private val hudFg = Color(0xF0, 0xF3, 0xF8)
+    private val overlayFg = Color(0xFF, 0xFF, 0xFF)
+    private val shadowColor = Color(0, 0, 0, 160)
+
     init {
         preferredSize = Dimension(280, 360)
         isFocusable = true
-        background = Color(0x1B, 0x1F, 0x2A)
+        isOpaque = false                      // transparent: let the user's IDE background show through
         newGame()
 
         addMouseListener(object : MouseAdapter() {
@@ -333,6 +338,7 @@ class BrickBreakerPanel : JPanel() {
         val w = width
         val h = height
 
+        // No background fill — the panel is non-opaque so the IDE background shows through.
         // Bricks.
         val brickW = (w - 2 * sidePad - (cols - 1) * gap) / cols
         for (r in alive.indices) {
@@ -356,14 +362,13 @@ class BrickBreakerPanel : JPanel() {
         g2.color = Color(0xFF, 0xD5, 0x4A)
         g2.fillOval((ballX - ballR).toInt(), (ballY - ballR).toInt(), (ballR * 2).toInt(), (ballR * 2).toInt())
 
-        // HUD.
-        g2.color = Color(0xB8, 0xC2, 0xD0)
+        // HUD (light text + shadow so it stays readable over any background).
         g2.font = font.deriveFont(Font.BOLD, 12f)
         val lap = if (loopCount > 0) "  Lap ${loopCount + 1}" else ""
-        g2.drawString("Lv ${level + 1}/${LEVELS.size}$lap   Score $score", 8, 20)
+        drawShadowed(g2, "Lv ${level + 1}/${LEVELS.size}$lap   Score $score", 8, 20, hudFg)
         val rightText = "Best $highScore   Lives $lives"
         val rw = g2.fontMetrics.stringWidth(rightText)
-        g2.drawString(rightText, w - rw - 8, 20)
+        drawShadowed(g2, rightText, w - rw - 8, 20, hudFg)
 
         when (state) {
             State.READY -> centerText(g2, w, h, "Level ${level + 1} — Space or click to launch", false)
@@ -374,10 +379,16 @@ class BrickBreakerPanel : JPanel() {
 
     private fun centerText(g2: Graphics2D, w: Int, h: Int, text: String, big: Boolean) {
         g2.font = font.deriveFont(Font.BOLD, if (big) 15f else 12f)
-        g2.color = Color(0xF5, 0xF7, 0xFA)
-        val fm = g2.fontMetrics
-        val tw = fm.stringWidth(text)
-        g2.drawString(text, (w - tw) / 2, h / 2)
+        val tw = g2.fontMetrics.stringWidth(text)
+        drawShadowed(g2, text, (w - tw) / 2, h / 2, overlayFg)
+    }
+
+    /** Draws text with a 1px dark shadow so it remains legible on any IDE background. */
+    private fun drawShadowed(g2: Graphics2D, text: String, x: Int, y: Int, fg: Color) {
+        g2.color = shadowColor
+        g2.drawString(text, x + 1, y + 1)
+        g2.color = fg
+        g2.drawString(text, x, y)
     }
 
     companion object {

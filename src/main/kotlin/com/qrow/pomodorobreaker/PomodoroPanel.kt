@@ -61,6 +61,9 @@ class PomodoroPanel : JPanel(BorderLayout()), Disposable {
 
     init {
         border = JBUI.Borders.empty(8)
+        // Non-opaque so a custom IDE background (image or theme color) shows through,
+        // especially behind the game.
+        isOpaque = false
 
         phaseLabel.font = phaseLabel.font.deriveFont(Font.BOLD, 15f)
         timeLabel.font = timeLabel.font.deriveFont(Font.BOLD, 40f)
@@ -78,6 +81,7 @@ class PomodoroPanel : JPanel(BorderLayout()), Disposable {
         add(header, BorderLayout.NORTH)
 
         centerPanel.border = JBUI.Borders.emptyTop(8)
+        centerPanel.isOpaque = false
         centerPanel.add(idleCard(), CARD_IDLE)
         centerPanel.add(game, CARD_GAME)
         add(centerPanel, BorderLayout.CENTER)

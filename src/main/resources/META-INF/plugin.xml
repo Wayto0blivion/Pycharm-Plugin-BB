@@ -15,6 +15,14 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <b>1.0.1</b>
+        <ul>
+            <li>The break game now renders on a transparent background, so your custom IDE
+                background (color or image) shows through — only the bricks, ball, and paddle
+                are drawn.</li>
+            <li>HUD and overlay text gained a subtle shadow so they stay readable on any background.</li>
+            <li>Fixed a flicker where the game background flashed on the timer tick.</li>
+        </ul>
         <b>1.0.0</b> — Initial release: Pomodoro timer + brick-breaker break game.
     ]]></change-notes>
 
